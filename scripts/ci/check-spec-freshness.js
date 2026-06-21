@@ -220,4 +220,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { collectSpecs, parseSpec };
+module.exports = { collectSpecs, parseSpec, git };

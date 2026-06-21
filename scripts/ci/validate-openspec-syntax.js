@@ -299,4 +299,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { parseBlocks, validateSpec, checkIdUniqueness, validateDelta };
+module.exports = { parseBlocks, validateSpec, checkIdUniqueness, validateDelta, collectSpecs, collectDeltas };
