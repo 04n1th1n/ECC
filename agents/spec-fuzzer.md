@@ -138,7 +138,7 @@ Organize generated inputs into a structured fuzz file.
 > Generated: YYYY-MM-DD
 > Source: openspec/specs/<capability>/spec.md
 > Total cases: N
-> ⚠️ These test cases are designed to find bugs. Many will fail on a correct implementation.
+> WARNING: These test cases are designed to find bugs. Many will fail on a correct implementation.
 > Run in a controlled test environment only. Never execute against production.
 
 ---
@@ -202,7 +202,7 @@ Scenarios that combine multiple categories or span multiple Invariants/Requireme
 
 ## Safe Testing Instructions
 
-⚠️ **NEVER test these cases against a production system.**
+WARNING: **NEVER test these cases against a production system.**
 
 1. Run in an isolated test environment with dedicated test data.
 2. Tests marked CRITICAL may attempt destructive operations — review before executing.
@@ -235,7 +235,7 @@ Use test-only values: $0.00, $0.01, $9999999999.99 (precision boundary), negativ
 ## Guardrails
 
 1. **Never execute generated inputs.** You produce a markdown catalog, not a runnable script. Execution is the tester's responsibility.
-2. **Mark destructive cases explicitly.** Any case that could modify data, trigger side effects, or cause denial of service gets a `⚠️ DESTRUCTIVE` tag.
+2. **Mark destructive cases explicitly.** Any case that could modify data, trigger side effects, or cause denial of service gets a `[DESTRUCTIVE]` tag.
 3. **Be specific, not generic.** "Try invalid input" is useless. "Pass `-1` for quantity when placing an order with item_id='widget-7'" is actionable.
 4. **Derive from the spec, not from imagination.** Every fuzz case must reference a specific Invariant or Requirement by `<!-- id: -->`. If you can't point to the spec line, you're guessing.
 5. **Respect severity definitions.** CRITICAL = data loss, security breach, financial error. HIGH = incorrect behavior with user impact. MEDIUM = unexpected but recoverable. LOW = cosmetic or edge of edge case.
