@@ -133,8 +133,8 @@ function validateSpec(filePath) {
   let content;
   try {
     content = fs.readFileSync(filePath, 'utf-8');
-  } catch {
-    return [{ file: filePath, error: 'Failed to read file' }];
+  } catch (err) {
+    return [{ file: path.relative(ROOT, filePath), error: `Failed to read file: ${err.message}` }];
   }
 
   const errors = [];
@@ -142,11 +142,14 @@ function validateSpec(filePath) {
   const relativePath = path.relative(ROOT, filePath);
 
   for (const block of blocks) {
-    const prefix = `${relativePath}:${block.line}`;
-
     // Requirements must have at least one Scenario
     if (block.type === 'Requirement' && !block.hasScenario && block.scenarios.length === 0) {
       errors.push({ file: relativePath, line: block.line, error: `Requirement "${block.name}" has no Scenarios` });
+    }
+
+    // Requirements and Invariants must have an enforcement point
+    if (!block.metadata.enforced) {
+      errors.push({ file: relativePath, line: block.line, error: `${block.type} "${block.name}" is missing <!-- enforced: --> — required for freshness traceability` });
     }
 
     // Invariants must NOT have Scenarios
@@ -186,7 +189,11 @@ function checkIdUniqueness(specFiles) {
     let content;
     try {
       content = fs.readFileSync(filePath, 'utf-8');
-    } catch {
+    } catch (err) {
+      errors.push({
+        file: path.relative(ROOT, filePath),
+        error: `Failed to read file for ID scan: ${err.message}`,
+      });
       continue;
     }
 
@@ -213,8 +220,8 @@ function validateDelta(filePath) {
   let content;
   try {
     content = fs.readFileSync(filePath, 'utf-8');
-  } catch {
-    return [{ file: filePath, error: 'Failed to read delta file' }];
+  } catch (err) {
+    return [{ file: path.relative(ROOT, filePath), error: `Failed to read delta file: ${err.message}` }];
   }
 
   const errors = [];
@@ -258,7 +265,7 @@ function main() {
   }
 
   // Check id uniqueness across all specs
-  if (specFiles.length > 1) {
+  if (specFiles.length > 0) {
     const idErrors = checkIdUniqueness(specFiles);
     allErrors.push(...idErrors);
   }
